@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+/* Тёмная тема полностью отключена: вариант dark никогда не срабатывает */
+@custom-variant dark (&:where(.__dark-mode-disabled));
+
+/* ---------- Локальные шрифты с полной поддержкой казахского алфавита ---------- */
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("/fonts/nunito-cyrillic-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("/fonts/nunito-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Nunito";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("/fonts/nunito-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-cyrillic-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-cyrillic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Rubik";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url("/fonts/rubik-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+  --font-sans: "Nunito", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Rubik", "Nunito", "Segoe UI", Arial, sans-serif;
+
+  --color-sky: #4386ef;
+  --color-sky-deep: #2563d4;
+  --color-sky-soft: #dbe8fd;
+  --color-sun: #ffd43b;
+  --color-sun-soft: #fff4c7;
+  --color-tangerine: #ff9254;
+  --color-tangerine-deep: #d9581a;
+  --color-tangerine-soft: #ffe6d7;
+  --color-mint: #65c9a4;
+  --color-mint-deep: #1f8a63;
+  --color-mint-soft: #ddf4eb;
+  --color-cloud: #f5f9ff;
+  --color-ink: #23334d;
+  --color-ink-soft: #4f5f78;
+  --color-wa: #1fae5b;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-drift: drift 22s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 3.2s ease-in-out infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
+  --animate-spin-slow: spin 40s linear infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-8px) rotate(3deg);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(-10px);
+    }
+    to {
+      transform: translateX(14px);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      transform: scale(1) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(0.72) rotate(18deg);
+      opacity: 0.65;
+    }
+  }
+  @keyframes sway {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
+  }
+}
+
+/* ---------- База ---------- */
+:root {
+  color-scheme: light;
+  --header-h: 64px;
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 20 C 180 0 360 40 540 20 S 900 0 1080 20 S 1320 40 1440 20 V40 H0Z' fill='black'/%3E%3C/svg%3E");
+}
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 72px;
+  }
+}
+
+html {
+  background: #ffffff;
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Секции открываются строго под шапкой (scroll-padding на html уже учитывает высоту) */
+section[id] {
+  scroll-margin-top: 0px;
+}
+
+/* Пока применяется сохранённый язык — без мерцания (снимается в I18nProvider) */
+html.lang-pending body {
+  opacity: 0;
+}
+body {
+  transition: opacity 0.18s ease-out;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-sky-deep);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+/* Органические формы */
+.blob-a {
+  border-radius: 58% 42% 52% 48% / 46% 54% 46% 54%;
+}
+.blob-b {
+  border-radius: 42% 58% 45% 55% / 55% 43% 57% 45%;
+}
+.blob-c {
+  border-radius: 50% 50% 38% 62% / 60% 42% 58% 40%;
+}
+.organic-card {
+  border-radius: 34px 22px 38px 26px;
+}
+
+/* Волнистые края секций */
+.wave-top,
+.wave-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 26px;
+  pointer-events: none;
+  -webkit-mask: var(--wave) center / 100% 100% no-repeat;
+  mask: var(--wave) center / 100% 100% no-repeat;
+}
+.wave-top {
+  top: -1px;
+  transform: scaleY(-1);
+}
+.wave-bottom {
+  bottom: -1px;
+}
+
+/* Декор никогда не перехватывает нажатия */
+.deco {
+  pointer-events: none;
+  user-select: none;
+}
+
+
+/* ---------- Маскоты: лёгкие CSS-анимации (принципы squash & stretch, follow through, arcs) ---------- */
+.mascot svg g {
+  transform-box: view-box;
+}
+.mascot-bob {
+  transform-origin: 60px 162px;
+  animation: mascot-bob 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.mascot-shadow {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mascot-shadow 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.mascot-wave {
+  animation: mascot-wave 2.8s cubic-bezier(0.34, 1.4, 0.64, 1) infinite;
+}
+.mascot-blink {
+  animation: mascot-blink 4.6s ease-in-out infinite;
+}
+.mascot-tail-l {
+  animation: mascot-tail 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: -0.25s;
+}
+.mascot-tail-r {
+  animation: mascot-tail 2.8s cubic-bezier(0.45, 0, 0.55, 1) infinite reverse;
+  animation-delay: -0.25s;
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) scale(1, 1); }
+  12% { transform: translateY(0) scale(1.04, 0.96); }   /* anticipation / squash */
+  42% { transform: translateY(-7px) scale(0.98, 1.03); } /* stretch */
+  70% { transform: translateY(0) scale(1.03, 0.97); }    /* landing */
+  82% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes mascot-shadow {
+  0%, 100%, 70% { transform: scale(1); opacity: 0.12; }
+  42% { transform: scale(0.8); opacity: 0.07; }
+}
+@keyframes mascot-wave {
+  0%, 55%, 100% { transform: rotate(0deg); }
+  65% { transform: rotate(-14deg); }
+  75% { transform: rotate(8deg); }
+  85% { transform: rotate(-8deg); }
+}
+@keyframes mascot-blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(0.1); }
+}
+@keyframes mascot-tail {
+  0%, 100% { transform: rotate(0deg); }
+  45% { transform: rotate(6deg); }
+  75% { transform: rotate(-3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
