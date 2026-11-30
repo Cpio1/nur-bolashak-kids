@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import type { Photo } from "@/lib/site-config";
 import { useI18n } from "@/lib/i18n";
+import { asset } from "@/lib/base-path";
 
 interface PhotoFrameProps {
   photo: Photo | null;
@@ -25,7 +26,7 @@ export function PhotoFrame({ photo, fallback, className = "", priority = false, 
       {photo ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={photo.src}
+          src={asset(photo.src)}
           alt={l(photo.alt)}
           width={photo.width}
           height={photo.height}

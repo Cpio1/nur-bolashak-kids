@@ -4,6 +4,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useCallback, useEffect, useRef } from "react";
 import { useI18n } from "@/lib/i18n";
+import { asset } from "@/lib/base-path";
 import type { Photo } from "@/lib/site-config";
 
 interface LightboxProps {
@@ -89,7 +90,7 @@ export function GalleryLightbox({ photos, index, onClose, onChange }: LightboxPr
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <m.img
               key={photo.src}
-              src={photo.src}
+              src={asset(photo.src)}
               alt={l(photo.alt)}
               width={photo.width}
               height={photo.height}

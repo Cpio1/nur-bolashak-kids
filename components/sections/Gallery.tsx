@@ -4,6 +4,7 @@ import { AnimatePresence, m } from "framer-motion";
 import { Camera, Expand, Images, Palette, Puzzle, Smile, Sun as SunIcon, TreePine } from "lucide-react";
 import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
+import { asset } from "@/lib/base-path";
 import { siteConfig } from "@/lib/site-config";
 import { Reveal } from "@/components/ui/AnimatedSection";
 import { Balloon, Cloud, Star } from "@/components/ui/DecorativeShapes";
@@ -68,7 +69,7 @@ export function Gallery() {
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
-                        src={p.src}
+                        src={asset(p.src)}
                         alt={l(p.alt)}
                         width={p.width}
                         height={p.height}

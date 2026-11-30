@@ -36,3 +36,12 @@ gallery: [{ src: "/images/gallery/01.webp", width: 1200, height: 800, alt: { kk:
 | Документы | `documents.mainUrl` / `documents.items` |
 | Кружки (секция появится сама) | `activities` |
 | Домен (sitemap, canonical, OG-картинка) | `siteUrl` |
+
+## Деплой на GitHub Pages
+Сайт: https://cpio1.github.io/nur-bolashak-kids/
+
+- Workflow `.github/workflows/deploy.yml` собирает и публикует сайт при каждом push в `main`; запустить вручную можно во вкладке **Actions → Deploy to GitHub Pages → Run workflow**.
+- Один раз в репозитории: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+- `basePath` задаётся автоматически (`/nur-bolashak-kids`). Все пути к шрифтам, фото, CSS и JS его учитывают; для своих путей к файлам из `public` используйте `asset()` из `lib/base-path.ts`.
+- **Собственный домен:** укажите его в Settings → Pages → Custom domain — workflow сам переключит `basePath` на пустой, ничего менять в коде не нужно. Затем пропишите домен в `siteUrl` в `lib/site-config.ts`.
+- Локальная проверка как на Pages: `npm run build:pages`.
