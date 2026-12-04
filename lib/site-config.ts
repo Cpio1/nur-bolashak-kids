@@ -59,8 +59,8 @@ export const siteConfig = {
     },
     {
       id: "older",
-      ageFrom: 5,
-      ageTo: 6,
+      ageFrom: 4,
+      ageTo: 5,
       officialName: null as Localized | null,
       photo: null as Photo | null,
     },
@@ -85,18 +85,37 @@ export const siteConfig = {
    */
   map2gis: null as { embedUrl: string; link?: string } | null,
 
-  /**
-   * Фотографии. Положите файлы в public/images и укажите путь.
-   * Пока реальных фотографий нет — сайт показывает иллюстрации-заглушки.
-   */
+  /** Фотографии (папка public/images/gallery/). Пути — от папки public, basePath добавляется автоматически. */
   images: {
-    hero: null as Photo | null, // например { src: "/images/main-page.jpg", ... }
-    about: null as Photo | null, // например { src: "/images/about.jpg", ... }
+    hero: { src: "/images/gallery/main-page.jpeg", width: 1080, height: 780, alt: { kk: "«Нұр Болашақ» балабақшасының тәрбиеленушілері мен тәрбиешілері ғимарат алдында", ru: "Воспитанники и воспитатели детского сада «Нұр Болашақ» у здания" }, position: "50% 55%" } as Photo | null,
+    about: null as Photo | null,
   },
 
-  /** Фотогалерея: добавляйте объекты Photo (папка public/images/gallery/) */
-  gallery: [] as Photo[],
-  /** Сколько фото показывать до кнопки «Все фотографии» */
+  /** Фотогалерея. Порядок важен: первые фото попадают в компактное превью. */
+  gallery: [
+    { src: "/images/gallery/main-page2.jpeg", width: 1599, height: 1348, alt: { kk: "Балабақша тәрбиеленушілері шарлармен безендірілген залда", ru: "Воспитанники детского сада в зале, украшенном воздушными шарами" } },
+    { src: "/images/gallery/image9.jpeg", width: 1600, height: 1200, alt: { kk: "Балалар мерекелік дастарқан басында", ru: "Дети за праздничным столом" } },
+    { src: "/images/gallery/image17.jpeg", width: 1211, height: 1600, alt: { kk: "Аяз ата мен Ақшақар балалармен бірге жаңа жыл мерекесінде", ru: "Дед Мороз и Снегурочка с детьми на новогоднем празднике" }, position: "50% 40%" },
+    { src: "/images/gallery/image8.jpeg", width: 1080, height: 1106, alt: { kk: "Мерекелік киімдегі балалар", ru: "Дети в нарядной одежде" } },
+    { src: "/images/gallery/image1.jpeg", width: 1200, height: 1600, alt: { kk: "Ойыншықтары мен орындықтары бар жарық топ бөлмесі", ru: "Светлая групповая комната с игрушками и стульчиками" } },
+    { src: "/images/gallery/image6.jpeg", width: 1304, height: 1257, alt: { kk: "Тәрбиешілер балалармен күзгі мерекеде", ru: "Воспитатели с детьми на осеннем празднике" } },
+    { src: "/images/gallery/image19.jpeg", width: 3024, height: 4032, alt: { kk: "Мерекелік костюмдегі қыздар", ru: "Девочки в праздничных костюмах" }, position: "50% 35%" },
+    { src: "/images/gallery/image14.jpeg", width: 1280, height: 960, alt: { kk: "Балабақша ауласындағы балалар тобы", ru: "Группа детей во дворе детского сада" }, position: "50% 60%" },
+    { src: "/images/gallery/image13.jpeg", width: 1280, height: 960, alt: { kk: "Тәрбиеші балалармен сынып бөлмесінде", ru: "Воспитатель с детьми в учебном классе" } },
+    { src: "/images/gallery/image5.jpeg", width: 1200, height: 1600, alt: { kk: "Партасы бар оқу сыныбы", ru: "Учебный класс с партами" } },
+    { src: "/images/gallery/image15.jpeg", width: 1200, height: 1600, alt: { kk: "Тәрбиешілер балалармен Білім күнінде", ru: "Воспитатели с детьми в День знаний" }, position: "50% 40%" },
+    { src: "/images/gallery/image7.jpeg", width: 994, height: 1600, alt: { kk: "Мерекедегі балалар", ru: "Дети на празднике" }, position: "50% 40%" },
+    { src: "/images/gallery/image10.jpeg", width: 1599, height: 1200, alt: { kk: "Жаңа жылдық ертегі кейіпкерлері балалармен", ru: "Новогодние сказочные персонажи с детьми" } },
+    { src: "/images/gallery/image18.jpeg", width: 1222, height: 1600, alt: { kk: "Ақшақар ханшайым шырша жанында қызбен", ru: "Снежная королева с девочкой у ёлки" }, position: "50% 35%" },
+    { src: "/images/gallery/image2.jpeg", width: 1200, height: 1600, alt: { kk: "Балабақшадағы асхана бөлмесі", ru: "Столовая комната в детском саду" } },
+    { src: "/images/gallery/image12.jpeg", width: 1600, height: 1107, alt: { kk: "Тәрбиеші балалармен Білім күнінде", ru: "Воспитатель с детьми в День знаний" } },
+    { src: "/images/gallery/image11.jpeg", width: 1600, height: 1107, alt: { kk: "Жаңа жылдық мерекенің кейіпкерлері", ru: "Персонажи новогоднего праздника" } },
+    { src: "/images/gallery/image20.jpeg", width: 1600, height: 1108, alt: { kk: "Мерекедегі тәрбиешілер мен кейіпкерлер", ru: "Воспитатели и персонажи на празднике" } },
+    { src: "/images/gallery/image3.jpeg", width: 1200, height: 1600, alt: { kk: "Ұйықтайтын бөлме", ru: "Спальная комната" } },
+    { src: "/images/gallery/image4.jpeg", width: 1200, height: 1600, alt: { kk: "Екі қабатты төсектері бар ұйықтайтын бөлме", ru: "Спальня с двухъярусными кроватками" } },
+    { src: "/images/gallery/image16.jpeg", width: 1391, height: 955, alt: { kk: "Балалар мен тәрбиеші Білім күнінде", ru: "Дети и воспитатель в День знаний" } },
+  ] as Photo[],
+  /** Сколько фото показывать до кнопки «Все фотографии» (на телефоне — на одно меньше) */
   galleryPreviewCount: 8,
 
   /**

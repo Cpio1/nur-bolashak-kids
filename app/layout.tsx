@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title,
   description,
   applicationName: "Нұр Болашақ",
-  keywords: ["Нұр Болашақ", "детский сад", "балабақша", "Ашық Болашақ", "детский сад 3–4 года", "детский сад 5–6 лет"],
+  keywords: ["Нұр Болашақ", "детский сад", "балабақша", "Ашық Болашақ", "детский сад 3–4 года", "детский сад 4–5 лет"],
   alternates: siteConfig.siteUrl ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",

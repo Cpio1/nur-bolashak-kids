@@ -1,8 +1,8 @@
 "use client";
 
 import { AnimatePresence, m } from "framer-motion";
-import { Camera, Expand, Images, Palette, Puzzle, Smile, Sun as SunIcon, TreePine } from "lucide-react";
-import { useState } from "react";
+import { Expand, Images } from "lucide-react";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { asset } from "@/lib/base-path";
 import { siteConfig } from "@/lib/site-config";
@@ -11,7 +11,7 @@ import { Balloon, Cloud, Star } from "@/components/ui/DecorativeShapes";
 import { GalleryLightbox } from "@/components/ui/GalleryLightbox";
 import { SectionTitle } from "@/components/ui/SectionTitle";
 
-/** Ритм «живой» сетки: некоторые фото крупнее. Повторяется каждые 8 фото. */
+/** Ритм «живой» сетки: некоторые фото крупнее. Повторяется каждые 8 фото = ровно 12 ячеек (3 ряда по 4 / 4 ряда по 3) без «дыр». */
 const spanPattern = [
   "col-span-2 sm:row-span-2",
   "",
@@ -20,7 +20,7 @@ const spanPattern = [
   "",
   "",
   "",
-  "col-span-2",
+  "col-span-2 sm:col-span-1",
 ];
 const radii = ["rounded-[28px_18px_30px_20px]", "rounded-[18px_28px_20px_30px]", "rounded-[24px]", "rounded-[30px_20px_24px_18px]"];
 
@@ -28,12 +28,13 @@ export function Gallery() {
   const { t, l } = useI18n();
   const photos = siteConfig.gallery;
   const [expanded, setExpanded] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const limit = siteConfig.galleryPreviewCount;
   const visible = expanded ? photos : photos.slice(0, limit);
 
   return (
-    <section id="gallery" aria-labelledby="gallery-title" className="relative overflow-hidden bg-cloud py-14 sm:py-16 lg:py-[4.5rem]">
+    <section ref={sectionRef} id="gallery" aria-labelledby="gallery-title" className="relative overflow-hidden bg-cloud py-14 sm:py-16 lg:py-[4.5rem]">
       <div className="wave-top bg-white" aria-hidden="true" />
       <Cloud className="left-[5%] top-10 h-6 w-12 animate-drift lg:h-9 lg:w-[72px]" />
       <Balloon className="right-[4%] top-8 h-11 w-6 animate-float lg:h-16 lg:w-8" color="#FFD43B" />
@@ -44,11 +45,9 @@ export function Gallery() {
           <SectionTitle id="gallery-title" eyebrow={t.gallery.eyebrow} title={t.gallery.title} accent="#4386EF" align="center" />
         </Reveal>
 
-        {photos.length === 0 ? (
-          <GalleryPlaceholder title={t.gallery.emptyTitle} text={t.gallery.emptyText} />
-        ) : (
+        {photos.length > 0 && (
           <>
-            <ul className="mt-7 grid grid-flow-dense auto-rows-[120px] grid-cols-2 gap-2.5 min-[400px]:auto-rows-[140px] sm:auto-rows-[160px] sm:grid-cols-3 sm:gap-3 lg:mt-9 lg:auto-rows-[170px] lg:grid-cols-4 lg:gap-4 xl:auto-rows-[190px]">
+            <ul className="mt-7 grid grid-flow-dense auto-rows-[118px] grid-cols-2 gap-2.5 min-[400px]:auto-rows-[132px] sm:auto-rows-[140px] sm:grid-cols-3 sm:gap-3 lg:mt-9 lg:auto-rows-[160px] lg:grid-cols-4 lg:gap-4 xl:auto-rows-[180px]">
               <AnimatePresence initial={false}>
                 {visible.map((p, i) => (
                   <m.li
@@ -59,7 +58,10 @@ export function Gallery() {
                     viewport={{ once: true, amount: 0.1 }}
                     exit={{ opacity: 0, scale: 0.94 }}
                     transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                    className={`${spanPattern[i % spanPattern.length]} min-w-0`}
+                    className={`${spanPattern[i % spanPattern.length]} min-w-0 ${
+                      // на телефоне превью короче на одно фото — сетка 2×4 без «дыр» и в пределах экрана
+                      !expanded && i === limit - 1 ? "max-sm:hidden" : ""
+                    }`}
                   >
                     <button
                       type="button"
@@ -89,10 +91,13 @@ export function Gallery() {
             </ul>
 
             {photos.length > limit && (
-              <div className="mt-7 flex justify-center">
+              <div className="mt-6 flex justify-center lg:mt-7">
                 <m.button
                   type="button"
-                  onClick={() => setExpanded((v) => !v)}
+                  onClick={() => {
+                    if (expanded) sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+                    setExpanded((v) => !v);
+                  }}
                   aria-expanded={expanded}
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 3, scale: 0.98 }}
@@ -110,49 +115,5 @@ export function Gallery() {
       </div>
       <div className="wave-bottom bg-white" aria-hidden="true" />
     </section>
-  );
-}
-
-/** Аккуратная заглушка, пока реальных фото нет. Нет внешних файлов — нет ошибок загрузки. */
-function GalleryPlaceholder({ title, text }: { title: string; text: string }) {
-  const tiles = [
-    { icon: SunIcon, bg: "from-sun-soft to-sun/50", color: "#C98A1B", span: "col-span-2 row-span-2 sm:col-span-1" },
-    { icon: Palette, bg: "from-sky-soft to-sky/40", color: "#2563D4", span: "" },
-    { icon: TreePine, bg: "from-mint-soft to-mint/50", color: "#1F8A63", span: "row-span-2 hidden sm:block" },
-    { icon: Puzzle, bg: "from-tangerine-soft to-tangerine/40", color: "#D9581A", span: "" },
-    { icon: Smile, bg: "from-sun-soft to-tangerine/30", color: "#D9581A", span: "hidden lg:block" },
-    { icon: Camera, bg: "from-sky-soft to-mint/40", color: "#2563D4", span: "hidden lg:block" },
-  ];
-  return (
-    <div className="relative mt-7 lg:mt-9">
-      <ul
-        className="grid auto-rows-[96px] grid-cols-2 gap-2.5 min-[400px]:auto-rows-[110px] sm:auto-rows-[130px] sm:grid-cols-3 sm:gap-3 lg:auto-rows-[150px] lg:grid-cols-4 lg:gap-4"
-        aria-hidden="true"
-      >
-        {tiles.map(({ icon: Icon, bg, color, span }, i) => (
-          <li key={i} className={`${span} ${radii[i % radii.length]} relative overflow-hidden bg-gradient-to-br ${bg}`}>
-            <span className="absolute inset-0 grid place-items-center">
-              <Icon className="h-8 w-8 opacity-60 lg:h-10 lg:w-10" style={{ color }} />
-            </span>
-          </li>
-        ))}
-      </ul>
-      <div className="absolute inset-0 grid place-items-center p-3">
-        <m.div
-          initial={{ opacity: 0, y: 12, scale: 0.97 }}
-          whileInView={{ opacity: 1, y: 0, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="organic-card max-w-[22rem] bg-white/95 px-5 py-4 text-center shadow-[0_16px_40px_-20px_rgba(35,51,77,.5)] backdrop-blur sm:px-7 sm:py-5"
-          role="status"
-        >
-          <span className="mx-auto mb-2 grid h-11 w-11 place-items-center rounded-full bg-sky-soft text-sky-deep">
-            <Camera className="h-5 w-5" aria-hidden="true" />
-          </span>
-          <p className="font-display text-base font-semibold text-ink sm:text-lg">{title}</p>
-          <p className="mt-1 text-[14px] leading-snug text-ink-soft sm:text-[15px]">{text}</p>
-        </m.div>
-      </div>
-    </div>
   );
 }

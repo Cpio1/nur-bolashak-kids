@@ -139,7 +139,7 @@ export function Groups() {
                   </div>
 
                   <div className="px-1 pb-1 pt-9 sm:px-2 sm:pt-10">
-                    <h3 id={`group-${g.id}`} className="font-display text-xl font-semibold text-ink sm:text-[1.4rem]">
+                    <h3 id={`group-${g.id}`} className="font-display text-xl font-semibold text-ink [overflow-wrap:anywhere] [text-wrap:balance] sm:text-[1.4rem]">
                       {name}
                     </h3>
                     <p className="mt-1 text-[15px] font-semibold text-ink-soft">{tx.tagline}</p>
