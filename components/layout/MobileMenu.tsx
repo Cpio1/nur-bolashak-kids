@@ -8,7 +8,7 @@ import { sectionIds, siteConfig, type SectionId } from "@/lib/site-config";
 import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { Star } from "@/components/ui/DecorativeShapes";
 
-const dotColors = ["#4386EF", "#FFD43B", "#65C9A4", "#FF9254", "#4386EF", "#65C9A4"];
+const dotColors = ["#4386EF", "#FFD43B", "#65C9A4", "#FF9254", "#4386EF", "#FFD43B", "#65C9A4"];
 
 interface MobileMenuProps {
   open: boolean;

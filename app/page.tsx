@@ -8,6 +8,7 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Groups } from "@/components/sections/Groups";
 import { Hero } from "@/components/sections/Hero";
 import { Nutrition } from "@/components/sections/Nutrition";
+import { Parents } from "@/components/sections/Parents";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { I18nProvider } from "@/lib/i18n";
@@ -25,6 +26,7 @@ export default function Home() {
           <Nutrition />
           <Activities />
           <Gallery />
+          <Parents />
           <Documents />
           <Contacts />
         </main>

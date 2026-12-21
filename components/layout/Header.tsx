@@ -57,7 +57,7 @@ export function Header() {
                       href={`#${id}`}
                       onClick={go(id)}
                       aria-current={isActive ? "true" : undefined}
-                      className={`relative isolate inline-flex min-h-11 items-center rounded-full px-3 text-[15px] font-bold transition-colors xl:px-3.5 ${
+                      className={`relative isolate inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2.5 text-[14px] font-bold transition-colors xl:px-3 xl:text-[15px] ${
                         isActive ? "text-sky-deep" : "text-ink hover:text-sky-deep"
                       }`}
                     >

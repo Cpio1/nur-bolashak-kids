@@ -88,7 +88,7 @@ export const siteConfig = {
   /** Фотографии (папка public/images/gallery/). Пути — от папки public, basePath добавляется автоматически. */
   images: {
     hero: { src: "/images/gallery/main-page.jpeg", width: 1080, height: 780, alt: { kk: "«Нұр Болашақ» балабақшасының тәрбиеленушілері мен тәрбиешілері ғимарат алдында", ru: "Воспитанники и воспитатели детского сада «Нұр Болашақ» у здания" }, position: "50% 55%" } as Photo | null,
-    about: null as Photo | null,
+    about: { src: "/images/gallery/main-page2.jpeg", width: 1599, height: 1348, alt: { kk: "Балабақша тәрбиеленушілері шарлармен безендірілген залда", ru: "Воспитанники детского сада в зале, украшенном воздушными шарами" }, position: "50% 60%" } as Photo | null,
   },
 
   /** Фотогалерея. Порядок важен: первые фото попадают в компактное превью. */
@@ -131,5 +131,5 @@ export const siteConfig = {
   activities: [] as Activity[],
 };
 
-export const sectionIds = ["about", "groups", "nutrition", "gallery", "documents", "contacts"] as const;
+export const sectionIds = ["about", "groups", "nutrition", "gallery", "parents", "documents", "contacts"] as const;
 export type SectionId = (typeof sectionIds)[number];
