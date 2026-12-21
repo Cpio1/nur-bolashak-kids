@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { BookOpen, Clock3, Languages, Palette, Puzzle, Shapes, Sparkles, type LucideIcon } from "lucide-react";
+import { Clock3, Languages, Sparkles } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site-config";
 import { Reveal } from "@/components/ui/AnimatedSection";
@@ -22,7 +22,6 @@ const themes: Record<
     accent: string;
     shape: string;
     tilt: string;
-    icons: LucideIcon[];
     pattern: string;
   }
 > = {
@@ -35,7 +34,6 @@ const themes: Record<
     accent: "#4386EF",
     shape: "rounded-[40px_28px_44px_30px]",
     tilt: "lg:-rotate-1",
-    icons: [Shapes, Puzzle, Sparkles],
     pattern: "#FFD43B",
   },
   older: {
@@ -47,14 +45,12 @@ const themes: Record<
     accent: "#1F8A63",
     shape: "rounded-[28px_44px_30px_40px]",
     tilt: "lg:rotate-1",
-    icons: [BookOpen, Palette, Sparkles],
     pattern: "#65C9A4",
   },
 };
 
 function GroupIllustration({ id }: { id: GroupId }) {
   const th = themes[id];
-  const [A, B, C] = th.icons;
   return (
     <div className="relative h-full w-full" aria-hidden="true">
       <svg viewBox="0 0 200 140" className="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice">
@@ -63,17 +59,6 @@ function GroupIllustration({ id }: { id: GroupId }) {
         <path d="M0 108c40-22 90-26 130-10s54 8 70-2v44H0Z" fill={th.pattern} opacity=".55" />
         <path d="M0 122c50-14 100-12 140 0s50 6 60 0v18H0Z" fill={th.pattern} />
       </svg>
-      <div className="absolute inset-0 flex items-center justify-center gap-3 pb-4">
-        <span className="grid h-11 w-11 -rotate-6 place-items-center rounded-2xl bg-white text-ink shadow-[0_4px_0_rgba(35,51,77,.12)] sm:h-12 sm:w-12">
-          <A className="h-6 w-6" style={{ color: th.accent }} />
-        </span>
-        <span className="grid h-14 w-14 place-items-center rounded-[20px] bg-white shadow-[0_5px_0_rgba(35,51,77,.12)] sm:h-16 sm:w-16">
-          <B className="h-8 w-8" style={{ color: id === "young" ? "#FF9254" : "#4386EF" }} />
-        </span>
-        <span className="grid h-11 w-11 rotate-6 place-items-center rounded-2xl bg-white shadow-[0_4px_0_rgba(35,51,77,.12)] sm:h-12 sm:w-12">
-          <C className="h-6 w-6" style={{ color: id === "young" ? "#65C9A4" : "#FFB800" }} />
-        </span>
-      </div>
     </div>
   );
 }

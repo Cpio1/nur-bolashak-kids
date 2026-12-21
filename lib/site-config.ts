@@ -55,14 +55,14 @@ export const siteConfig = {
       ageTo: 4,
       /** Официальное название группы — пока не предоставлено */
       officialName: null as Localized | null,
-      photo: null as Photo | null,
+      photo: { src: "/images/gallery/image1.jpeg", width: 1200, height: 1600, alt: { kk: "Ойыншықтары мен орындықтары бар жарық топ бөлмесі", ru: "Светлая групповая комната с игрушками и стульчиками" }, position: "50% 58%" } as Photo | null,
     },
     {
       id: "older",
       ageFrom: 4,
       ageTo: 5,
       officialName: null as Localized | null,
-      photo: null as Photo | null,
+      photo: { src: "/images/gallery/image5.jpeg", width: 1200, height: 1600, alt: { kk: "Партасы бар оқу сыныбы", ru: "Учебный класс с партами" }, position: "50% 52%" } as Photo | null,
     },
   ],
   mealsPerDay: 5,
