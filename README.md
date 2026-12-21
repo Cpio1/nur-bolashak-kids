@@ -38,10 +38,10 @@ gallery: [{ src: "/images/gallery/01.webp", width: 1200, height: 800, alt: { kk:
 | Домен (sitemap, canonical, OG-картинка) | `siteUrl` |
 
 ## Деплой на GitHub Pages
-Сайт: https://cpio1.github.io/nur-bolashak-kids/
+Сайт: https://nur-bolashak-bk.edu.kz/ (собственный домен; `cpio1.github.io/nur-bolashak-kids/` перенаправляет на него)
 
 - Workflow `.github/workflows/deploy.yml` собирает и публикует сайт при каждом push в `main`; запустить вручную можно во вкладке **Actions → Deploy to GitHub Pages → Run workflow**.
 - Один раз в репозитории: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-- `basePath` задаётся автоматически (`/nur-bolashak-kids`). Все пути к шрифтам, фото, CSS и JS его учитывают; для своих путей к файлам из `public` используйте `asset()` из `lib/base-path.ts`.
-- **Собственный домен:** укажите его в Settings → Pages → Custom domain — workflow сам переключит `basePath` на пустой, ничего менять в коде не нужно. Затем пропишите домен в `siteUrl` в `lib/site-config.ts`.
+- `basePath` задаётся автоматически: пустой при подключённом собственном домене, `/nur-bolashak-kids` — без него. Все пути к шрифтам, фото, CSS и JS его учитывают; для своих путей к файлам из `public` используйте `asset()` из `lib/base-path.ts`.
+- **Собственный домен** `nur-bolashak-bk.edu.kz` задан в Settings → Pages → Custom domain (файл `CNAME` при деплое через Actions не нужен). Workflow сам делает `basePath` пустым. Домен также прописан в `siteUrl` в `lib/site-config.ts`. После смены домена в настройках нужно перезапустить workflow.
 - Локальная проверка как на Pages: `npm run build:pages`.

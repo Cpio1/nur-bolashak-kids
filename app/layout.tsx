@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     siteName: "Нұр Болашақ",
     locale: "kk_KZ",
     alternateLocale: ["ru_KZ"],
-    ...(siteConfig.siteUrl ? { url: "/", images: [{ url: "/og-image.png", width: 1200, height: 630, alt: title }] } : {}),
+    ...(siteConfig.siteUrl ? { url: "/", images: [{ url: "/images/gallery/main-page.jpeg", width: 1080, height: 780, alt: title }] } : {}),
   },
   twitter: { card: "summary_large_image", title, description: translations.ru.meta.description },
   robots: { index: true, follow: true },

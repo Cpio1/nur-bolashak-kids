@@ -37,8 +37,8 @@ export interface Activity {
 }
 
 export const siteConfig = {
-  /** Окончательный домен сайта, например "https://nurbolashak.kz". Пока неизвестен. */
-  siteUrl: null as string | null,
+  /** Окончательный домен сайта (sitemap, robots, canonical, Open Graph). */
+  siteUrl: "https://nur-bolashak-bk.edu.kz" as string | null,
 
   name: { kk: "Нұр Болашақ", ru: "Нұр Болашақ" } satisfies Localized,
   legalName: "ТОО «Ашық Болашақ»",
