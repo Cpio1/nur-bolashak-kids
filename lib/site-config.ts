@@ -123,7 +123,7 @@ export const siteConfig = {
    * items — отдельные файлы/ссылки. Все ссылки открываются в новой вкладке.
    */
   documents: {
-    mainUrl: null as string | null,
+    mainUrl: "https://drive.google.com/drive/folders/1_Rka4wQww2wflI4pn_gm0KxkDkTh7oaq?usp=sharing" as string | null,
     items: [] as DocumentLink[],
   },
 

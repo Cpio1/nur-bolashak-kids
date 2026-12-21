@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { Cloud as CloudIcon, ExternalLink, FileText, FolderOpen, HardDrive, Hourglass, type LucideIcon } from "lucide-react";
+import { Cloud as CloudIcon, ExternalLink, FileText, FolderOpen, HardDrive, type LucideIcon } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { siteConfig, type DocumentLink } from "@/lib/site-config";
 import { Reveal } from "@/components/ui/AnimatedSection";
@@ -38,7 +38,6 @@ function FolderArt() {
 export function Documents() {
   const { t, l } = useI18n();
   const { mainUrl, items } = siteConfig.documents;
-  const hasDocs = Boolean(mainUrl) || items.length > 0;
 
   return (
     <section id="documents" aria-labelledby="documents-title" className="relative overflow-hidden bg-white py-12 sm:py-14 lg:py-16">
@@ -51,56 +50,42 @@ export function Documents() {
             <div className="grid items-center gap-6 md:grid-cols-[1fr_auto] lg:gap-10">
               <div className="order-2 md:order-1">
                 <SectionTitle id="documents-title" eyebrow={t.documents.eyebrow} title={t.documents.title} accent="#FF9254" />
-                {hasDocs ? (
-                  <>
-                    <p className="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-ink-soft sm:text-base">{t.documents.text}</p>
-                    {mainUrl && (
-                      <Button
-                        href={mainUrl}
-                        external
-                        variant="sky"
-                        size="lg"
-                        className="mt-5 w-full sm:w-auto"
-                        icon={<FolderOpen className="h-5 w-5" />}
-                        aria-label={`${t.documents.button} (${t.a11y.newTab})`}
-                      >
-                        {t.documents.button}
-                      </Button>
-                    )}
-                    {items.length > 0 && (
-                      <ul className="mt-5 grid gap-2 sm:grid-cols-2">
-                        {items.map((d) => {
-                          const Icon = kindIcon[d.kind];
-                          return (
-                            <li key={d.url}>
-                              <m.a
-                                href={d.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                whileHover={{ x: 3 }}
-                                className="flex min-h-12 items-center gap-3 rounded-2xl bg-white px-4 py-2 font-bold text-ink ring-1 ring-ink/10 transition-colors hover:ring-sky"
-                              >
-                                <Icon className="h-5 w-5 shrink-0 text-sky-deep" aria-hidden="true" />
-                                <span className="min-w-0 flex-1">{l(d.title)}</span>
-                                <ExternalLink className="h-4 w-4 shrink-0 text-ink-soft" aria-hidden="true" />
-                                <span className="sr-only">({t.a11y.newTab})</span>
-                              </m.a>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    )}
-                  </>
-                ) : (
-                  <div className="mt-5 flex max-w-[34rem] items-start gap-3 rounded-2xl bg-white/80 p-4 ring-1 ring-ink/10" role="status">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-sun text-ink">
-                      <Hourglass className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                    <span>
-                      <span className="block font-extrabold text-ink">{t.documents.pendingTitle}</span>
-                      <span className="mt-0.5 block text-[15px] leading-snug text-ink-soft">{t.documents.pendingText}</span>
-                    </span>
-                  </div>
+                <p className="mt-4 max-w-[34rem] text-[15px] leading-relaxed text-ink-soft sm:text-base">{t.documents.text}</p>
+                {mainUrl && (
+                  <Button
+                    href={mainUrl}
+                    external
+                    variant="sky"
+                    size="lg"
+                    className="mt-5 w-full sm:w-auto"
+                    icon={<FolderOpen className="h-5 w-5" />}
+                    aria-label={`${t.documents.button} (${t.a11y.newTab})`}
+                  >
+                    {t.documents.button}
+                  </Button>
+                )}
+                {items.length > 0 && (
+                  <ul className="mt-5 grid gap-2 sm:grid-cols-2">
+                    {items.map((d) => {
+                      const Icon = kindIcon[d.kind];
+                      return (
+                        <li key={d.url}>
+                          <m.a
+                            href={d.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ x: 3 }}
+                            className="flex min-h-12 items-center gap-3 rounded-2xl bg-white px-4 py-2 font-bold text-ink ring-1 ring-ink/10 transition-colors hover:ring-sky"
+                          >
+                            <Icon className="h-5 w-5 shrink-0 text-sky-deep" aria-hidden="true" />
+                            <span className="min-w-0 flex-1">{l(d.title)}</span>
+                            <ExternalLink className="h-4 w-4 shrink-0 text-ink-soft" aria-hidden="true" />
+                            <span className="sr-only">({t.a11y.newTab})</span>
+                          </m.a>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 )}
               </div>
               <div className="order-1 mx-auto h-[104px] w-[128px] sm:h-[130px] sm:w-[160px] md:order-2 lg:h-[160px] lg:w-[196px]">
